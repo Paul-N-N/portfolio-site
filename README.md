@@ -1,6 +1,6 @@
-# pythonpaul.net — Paul Nguyen's homelab
+# pythonpaul.net — Paul's homelab
 
-Personal website about Paul Nguyen's homelab: a multi-site self-hosted
+Personal website about Paul's homelab: a multi-site self-hosted
 platform (Unraid home server + three VPS nodes) running Docker Compose
 stacks deployed with Komodo, monitored with Prometheus/Grafana and
 Uptime Kuma, backed up nightly with dead-man's-switch verification, and
