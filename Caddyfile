@@ -23,6 +23,9 @@
 	@images path /images/*
 	header @images Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
 
+	@social path /og.png
+	header @social Cache-Control "public, max-age=3600"
+
 	@asset path *.css *.js *.map *.webp *.png *.jpg *.jpeg *.svg *.ico *.txt *.xml
 	handle @asset {
 		file_server
