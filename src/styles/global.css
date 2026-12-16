@@ -143,6 +143,18 @@ section.alt { background: var(--bg-soft); border-top: 1px solid var(--panel-bord
 .lab-list li { background: var(--panel); border: 1px solid var(--panel-border); border-radius: var(--radius); padding: 1.3rem; }
 .lab-list h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
 .lab-list p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+/* Visually hidden but available to screen readers / search engines */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Live status strip */
+.status-strip { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); margin-top: 1rem; }
+.status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #64748b; margin-right: 0.5rem; }
+.status-dot.up { background: var(--accent); }
+.status-dot.down { background: #f87171; }
+
 /* 404 */
 .notfound h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 1rem; }
 .notfound .nf-text { color: var(--muted); max-width: 36rem; }

@@ -6,6 +6,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   <!-- Hero -->
   <div class="hero">
     <div class="container">
+      <h1 class="sr-only">Paul Nguyen — Homelab, Self-Hosting &amp; Home Server</h1>
       <p class="eyebrow">Homelab · Self-hosting · Docker everywhere</p>
       <p class="hero-lede">
         I build and operate a <strong>multi-site homelab</strong>: a home server plus three
@@ -24,6 +25,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <li><b>7 / 7</b> monitored services up</li>
         <li><b>Nightly</b> verified backups</li>
       </ul>
+      <p id="status-strip" class="status-strip" hidden aria-live="polite"></p>
     </div>
   </div>
 
