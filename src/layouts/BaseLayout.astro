@@ -45,7 +45,10 @@ const personLd = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content="https://pythonpaul.net/og.png" />
     <meta name="theme-color" content="#0b1120" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(personLd)} />
   </head>
   <body>
@@ -53,7 +56,7 @@ const personLd = {
     <header class="site-header">
       <div class="container">
         <a class="brand" href="/">
-          <span class="monogram" aria-hidden="true">PN</span>
+          <img class="brand-logo" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true" />
           <span>
             <span class="brand-name">Paul</span>
             <span class="brand-sub">homelab · self-hosting</span>
