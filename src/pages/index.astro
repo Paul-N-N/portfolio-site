@@ -1,0 +1,254 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <div class="hero">
+    <div class="container">
+      <p class="eyebrow">Homelab · Self-hosting · Docker everywhere</p>
+      <h1>Paul Nguyen</h1>
+      <p class="hero-lede">
+        I build and operate a <strong>multi-site homelab</strong>: a home server plus three
+        cloud VPS nodes, running dozens of containerized services I deploy, monitor, and back
+        up myself — Git-versioned, observable, and reachable from anywhere without opening a
+        single inbound port at home.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#homelab">Tour the lab</a>
+        <a class="btn btn-ghost" href="https://github.com/Paul-N-N" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/paul-n-nguyen/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <ul class="proof-row" aria-label="Homelab highlights">
+        <li><b>4</b> nodes — 1 home server + 3 VPS</li>
+        <li><b>15+</b> compose stacks versioned in Git</li>
+        <li><b>7 / 7</b> monitored services up</li>
+        <li><b>Nightly</b> verified backups</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Homelab -->
+  <section id="homelab" aria-labelledby="homelab-heading">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="homelab-heading">The lab</h2>
+        <p>
+          A small platform with production habits: everything important is in Git, deployed
+          through Komodo, watched by real monitoring, and backed up with verification — not
+          hope. (Public service names only; internal hostnames, addresses, and credentials
+          never leave the house.)
+        </p>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><span class="num">4</span><span class="label">nodes — 3 cloud VPS + 1 home server</span></div>
+        <div class="stat"><span class="num">15+</span><span class="label">compose stacks versioned in Git</span></div>
+        <div class="stat"><span class="num">7 / 7</span><span class="label">monitored services up at last check</span></div>
+        <div class="stat"><span class="num">Nightly</span><span class="label">backups verified by dead man's switches</span></div>
+      </div>
+      <ul class="lab-list">
+        <li>
+          <h3>Fleet &amp; deployment</h3>
+          <p>
+            Three VPS nodes across US/EU regions plus an <strong>Unraid</strong> home server,
+            every service a Docker Compose stack in a private Gitea repo, deployed and
+            lifecycle-managed by <strong>Komodo</strong> (v2.x) from one dashboard. A
+            self-hosted Gitea Actions runner builds and tests changes before they ship.
+          </p>
+        </li>
+        <li>
+          <h3>Observability</h3>
+          <p>
+            Prometheus, Grafana, and InfluxDB collect metrics — including UPS and per-plug
+            power telemetry — while Uptime Kuma watches service health. Camera NVR, smart-home
+            hub, photo archive, and file sync all sit at or near <strong>100% uptime</strong>;
+            the event log doubles as my incident journal (tunnel hiccups included).
+          </p>
+        </li>
+        <li>
+          <h3>Backup verification</h3>
+          <p>
+            Backups only count when they check in: <strong>healthchecks.io</strong> dead man's
+            switches verify the nightly backup and sync jobs for the password vault, code
+            server, monitoring stack, and family services. Miss a ping, get alerted.
+          </p>
+        </li>
+        <li>
+          <h3>Data protection</h3>
+          <p>
+            Proxmox Backup Server on the home host, a self-hosted password vault
+            (Vaultwarden), file sync (Seafile), and a photo archive with on-box machine
+            learning (Immich) — with off-site copies of the VPS volumes. Boring, tested,
+            restorable.
+          </p>
+        </li>
+        <li>
+          <h3>Smart home</h3>
+          <p>
+            Frigate records cameras with local object detection, Home Assistant runs the
+            house over MQTT (Mosquitto), and device power draw is exported into the same
+            Prometheus/InfluxDB stack — alongside UPS monitoring via dedicated exporters,
+            because a lab should ride out outages gracefully.
+          </p>
+        </li>
+        <li>
+          <h3>Edge &amp; remote access</h3>
+          <p>
+            Everything public-facing exits through a <strong>Cloudflare Tunnel</strong> from a
+            VPS — zero open inbound ports at home, TLS at the edge. A private mesh VPN links
+            the home server and VPS nodes for administration and off-site backups. This very
+            website is served the same way: Astro → Caddy → tunnel.
+          </p>
+        </li>
+      </ul>
+      <p class="status-fine" style="margin-top:1.2rem">
+        Status figures are a snapshot from my monitoring dashboard; a live aggregated status
+        panel is planned. No internal hostnames, addresses, or credentials are published here — by design.
+      </p>
+    </div>
+  </section>
+
+  <!-- Builds -->
+  <section id="builds" class="alt" aria-labelledby="builds-heading">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="builds-heading">Things I've built in the lab</h2>
+        <p>Homelab projects with entirely too much operational ceremony for their size — that's the point.</p>
+      </div>
+      <div class="card-grid">
+        <article class="card work-card">
+          <span class="kicker">Game server · ARM64</span>
+          <h3>Palworld dedicated server, ARM64 Docker</h3>
+          <p>
+            A production-ready Palworld dedicated server packaged for ARM64 (Apple Silicon,
+            Raspberry Pi-class boards, ARM cloud instances) using FEX: SteamCMD install,
+            validation, and update handling, environment-driven configuration, automatic
+            backups with day/week/month retention, idle auto-restart, health checks, and
+            Prometheus/Grafana metrics. Runs on a VPS, babysat like anything else.
+          </p>
+          <ul class="tag-row">
+            <li>Docker</li><li>ARM64 / FEX</li><li>SteamCMD</li><li>Prometheus</li><li>Automated backups</li>
+          </ul>
+        </article>
+
+        <article class="card work-card">
+          <span class="kicker">Hardware · Pico W</span>
+          <h3>BabyScout keypad</h3>
+          <p>
+            A physical keypad for logging baby care events: Raspberry Pi Pico W hardware with
+            a custom 3D-printed enclosure and tactile switches — push to start a timer, push
+            again to stop. Interfaces with a self-hosted BabyBuddy instance at home, with
+            Wi-Fi provisioning over access-point mode. Firmware adapted from the upstream
+            <a href="https://github.com/MikeSchapp/BabyScout" target="_blank" rel="noopener">MikeSchapp/BabyScout</a>
+            project and deployed in our house.
+          </p>
+          <ul class="tag-row">
+            <li>Raspberry Pi Pico W</li><li>MicroPython</li><li>3D printing</li><li>Self-hosted BabyBuddy</li>
+          </ul>
+        </article>
+
+        <article class="card work-card">
+          <span class="kicker">This site · Meta</span>
+          <h3>pythonpaul.net, dogfooded</h3>
+          <p>
+            You're looking at it. An Astro static site built by a self-hosted Gitea Actions
+            runner, served by Caddy from a VPS, reachable only through a Cloudflare Tunnel,
+            and monitored by the same Uptime Kuma instance as everything else. CI even greps
+            the built output for internal addresses and secrets before anything ships.
+          </p>
+          <ul class="tag-row">
+            <li>Astro</li><li>Caddy</li><li>Komodo</li><li>Cloudflare Tunnel</li><li>Gitea Actions</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stack inventory -->
+  <section id="stack" aria-labelledby="stack-heading">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="stack-heading">What's running</h2>
+        <p>
+          A sanitized inventory of the fleet — categories and headline services, no topology details.
+          The full architecture write-ups and sanitized templates live on GitHub:
+          <a href="https://github.com/Paul-N-N/homelab-infrastructure" target="_blank" rel="noopener"><strong>Paul-N-N/homelab-infrastructure</strong></a>.
+        </p>
+      </div>
+      <div class="skills-grid">
+        <div class="card">
+          <h3>Compute</h3>
+          <ul>
+            <li>Unraid home server (Docker + media) — 62 GB RAM</li>
+            <li>3× Oracle Cloud VPS (US-East, US-West, EU)</li>
+            <li>Komodo fleet manager across all nodes</li>
+            <li>Proxmox Backup Server</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Code &amp; CI</h3>
+          <ul>
+            <li>Self-hosted Gitea + Actions runner</li>
+            <li>code-server (browser IDE) on a VPS</li>
+            <li>Compose stacks versioned in Git</li>
+            <li>Renovate-driven dependency updates</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Observability</h3>
+          <ul>
+            <li>Prometheus + Grafana dashboards</li>
+            <li>InfluxDB (metrics + power/UPS exporters)</li>
+            <li>Uptime Kuma service checks</li>
+            <li>healthchecks.io dead man's switches</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Smart home</h3>
+          <ul>
+            <li>Home Assistant over MQTT (Mosquitto)</li>
+            <li>Frigate NVR with local detection</li>
+            <li>Managed network (Omada controller)</li>
+            <li>UPS + smart-plug power monitoring</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Data &amp; media</h3>
+          <ul>
+            <li>Immich photo archive (+ ML sidecar)</li>
+            <li>Seafile file sync</li>
+            <li>Self-hosted media server</li>
+            <li>Time Machine target for laptops</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Access &amp; security</h3>
+          <ul>
+            <li>Cloudflare Tunnel edge (no open ports)</li>
+            <li>Private mesh VPN between sites</li>
+            <li>Vaultwarden password vault</li>
+            <li>Automated off-site volume backups</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="alt" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="contact-box">
+        <h2 id="contact-heading">Find me online</h2>
+        <p>
+          The homelab code that *can* be public lives on GitHub; professional life happens
+          on LinkedIn; email reaches the human behind the rack.
+        </p>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="https://github.com/Paul-N-N" target="_blank" rel="noopener">GitHub — @Paul-N-N</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/paul-n-nguyen/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href="mailto:paul@pythonpaul.net">paul@pythonpaul.net</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

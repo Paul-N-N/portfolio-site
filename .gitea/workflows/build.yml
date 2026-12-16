@@ -1,0 +1,28 @@
+name: Build portfolio site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    container: node:22-alpine
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build static site
+        run: npm run build
+      - name: Sanity-check built output
+        run: |
+          test -f dist/index.html
+          ! grep -rInE "192\.168\.|100\.107\.|hc-ping|NZBDav|Seerr|qBittorrent|FlareSolverr|stremio" dist/ || { echo "Forbidden string found in dist/"; exit 1; }
+          ! grep -rInE "Rapid7|BlackBerry|Cylance|FedRAMP|InsightVM|resume\.pdf" dist/ || { echo "Work-related content found in dist/"; exit 1; }
+          echo "Build OK: $(find dist -type f | wc -l) files"
+      # v3: upload-artifact v4+ requires @actions/artifact v2, unsupported on Gitea
+      - uses: actions/upload-artifact@v3
+        with:
+          name: portfolio-dist
+          path: dist/

@@ -1,0 +1,77 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Paul Nguyen — Homelab, Self-Hosting & Home Server",
+  description = "Paul Nguyen's homelab: a multi-site self-hosted platform — Unraid home server plus three VPS nodes, Docker Compose stacks in Git, deployed with Komodo, monitored with Prometheus/Grafana and Uptime Kuma, backed up nightly, and exposed via Cloudflare Tunnel with no open ports.",
+} = Astro.props;
+
+const year = new Date().getFullYear();
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Paul Nguyen",
+  email: "mailto:paul@pythonpaul.net",
+  knowsAbout: ["Homelab", "Self-hosting", "Docker", "Komodo", "Unraid", "Prometheus", "Grafana", "Cloudflare Tunnel", "Home Assistant"],
+  sameAs: [
+    "https://www.linkedin.com/in/paul-n-nguyen/",
+    "https://github.com/Paul-N-N",
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://pythonpaul.net/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(personLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href="/">
+          <span class="monogram" aria-hidden="true">PN</span>
+          <span>
+            <span class="brand-name">Paul Nguyen</span>
+            <span class="brand-sub">homelab · self-hosting</span>
+          </span>
+        </a>
+        <nav class="main-nav" aria-label="Primary">
+          <a href="/#homelab">Homelab</a>
+          <a href="/#builds">Builds</a>
+          <a href="/#stack">What's running</a>
+          <a href="/#contact">Contact</a>
+          <a href="https://github.com/Paul-N-N" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/paul-n-nguyen/" target="_blank" rel="noopener">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <span>© {year} Paul Nguyen · the lab is up</span>
+        <span>
+          Built with <a href="https://astro.build">Astro</a> · Deployed via Komodo + Cloudflare Tunnel ·
+          <a href="https://github.com/Paul-N-N">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/paul-n-nguyen/">LinkedIn</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
