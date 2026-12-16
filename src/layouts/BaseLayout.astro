@@ -8,15 +8,15 @@ interface Props {
 }
 
 const {
-  title = "Paul — Homelab, Self-Hosting & Home Server",
-  description = "Paul's homelab: a multi-site self-hosted platform — Unraid home server plus three VPS nodes, Docker Compose stacks in Git, deployed with Komodo, monitored with Prometheus/Grafana and Uptime Kuma, backed up nightly, and exposed via Cloudflare Tunnel with no open ports.",
+  title = "Paul Nguyen — Homelab, Self-Hosting & Home Server",
+  description = "Paul Nguyen's homelab: a multi-site self-hosted platform — Unraid home server plus three VPS nodes, Docker Compose stacks in Git, deployed with Komodo, monitored with Prometheus/Grafana and Uptime Kuma, backed up nightly, and exposed via Cloudflare Tunnel with no open ports.",
 } = Astro.props;
 
 const year = new Date().getFullYear();
 const personLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Paul",
+  name: "Paul Nguyen",
   email: "mailto:paul@pythonpaul.net",
   knowsAbout: ["Homelab", "Self-hosting", "Docker", "Komodo", "Unraid", "Prometheus", "Grafana", "Cloudflare Tunnel", "Home Assistant"],
   sameAs: [
@@ -40,7 +40,7 @@ const personLd = {
     <meta property="og:image" content="https://pythonpaul.net/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Paul — Homelab, Self-Hosting &amp; Home Server" />
+    <meta property="og:image:alt" content="Paul Nguyen — Homelab, Self-Hosting &amp; Home Server" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -59,7 +59,7 @@ const personLd = {
         <a class="brand" href="/">
           <img class="brand-logo" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true" />
           <span>
-            <span class="brand-name">Paul</span>
+            <span class="brand-name">Paul Nguyen</span>
             <span class="brand-sub">homelab · self-hosting</span>
           </span>
         </a>
@@ -78,7 +78,7 @@ const personLd = {
     </main>
     <footer class="site-footer">
       <div class="container">
-        <span>© {year} Paul · the lab is up · deployed {BUILD_DATE} ({BUILD_SHA})</span>
+        <span>© {year} Paul Nguyen · the lab is up · deployed {BUILD_DATE} ({BUILD_SHA})</span>
         <span>
           Built with <a href="https://astro.build">Astro</a> · Deployed via Komodo + Cloudflare Tunnel ·
           <a href="https://github.com/Paul-N-N">GitHub</a> ·
