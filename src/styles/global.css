@@ -147,6 +147,11 @@ section.alt { background: var(--bg-soft); border-top: 1px solid var(--panel-bord
 .lab-list li { background: var(--panel); border: 1px solid var(--panel-border); border-radius: var(--radius); padding: 1.3rem; }
 .lab-list h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
 .lab-list p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+/* 404 */
+.notfound h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 1rem; }
+.notfound .nf-text { color: var(--muted); max-width: 36rem; }
+.notfound .nf-actions { margin-top: 1.5rem; }
+
 /* Screenshot figures */
 .shot-grid { display: grid; gap: 1.1rem; grid-template-columns: 1fr; margin-top: 2rem; }
 .shot-grid figure { margin: 0; background: var(--panel); border: 1px solid var(--panel-border); border-radius: var(--radius); padding: 0.85rem; }
@@ -159,7 +164,7 @@ section.alt { background: var(--bg-soft); border-top: 1px solid var(--panel-bord
 }
 
 .status-ok { color: var(--accent); font-weight: 700; }
-.status-fine { color: var(--muted); font-size: 0.85rem; }
+.status-fine { color: var(--muted); font-size: 0.85rem; margin-top: 1.2rem; }
 
 /* Contact / footer */
 .contact-box { background: var(--panel); border: 1px solid var(--panel-border); border-radius: var(--radius); padding: 2rem; }
