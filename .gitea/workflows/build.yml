@@ -11,6 +11,11 @@ jobs:
     container: node:22-alpine@sha256:c6834eda01ece9cb38a4d7fac12d334f212bc6361196d8f2346a79ee2b8677bf
     steps:
       - uses: actions/checkout@v4
+      - name: Write build stamp
+        run: |
+          printf 'export const BUILD_SHA = "%s";\nexport const BUILD_DATE = "%s";\n' \
+            "$(git rev-parse --short HEAD)" "$(date -u +%F)" > src/build-info.ts
+          cat src/build-info.ts
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
       - name: Build static site

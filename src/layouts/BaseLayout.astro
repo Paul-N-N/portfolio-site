@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { BUILD_SHA, BUILD_DATE } from "../build-info";
 
 interface Props {
   title?: string;
@@ -77,7 +78,7 @@ const personLd = {
     </main>
     <footer class="site-footer">
       <div class="container">
-        <span>© {year} Paul · the lab is up</span>
+        <span>© {year} Paul · the lab is up · deployed {BUILD_DATE} ({BUILD_SHA})</span>
         <span>
           Built with <a href="https://astro.build">Astro</a> · Deployed via Komodo + Cloudflare Tunnel ·
           <a href="https://github.com/Paul-N-N">GitHub</a> ·
