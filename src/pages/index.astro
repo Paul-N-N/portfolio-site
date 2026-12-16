@@ -101,6 +101,23 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           </p>
         </li>
       </ul>
+      <div class="shot-grid">
+        <figure class="wide">
+          <img src="/images/komodo-servers.webp" width="1600" height="435" loading="lazy" decoding="async"
+               alt="Komodo dashboard showing four servers (names pseudonymized) with CPU, memory, disk and load statistics" />
+          <figcaption>Komodo fleet view — server names pseudonymized; home server + three VPS nodes.</figcaption>
+        </figure>
+        <figure>
+          <img src="/images/uptime-kuma.webp" width="1100" height="797" loading="lazy" decoding="async"
+               alt="Uptime Kuma monitor list showing Frigate, Home Assistant, Immich, Plex and Seafile at 99.9 to 100 percent uptime" />
+          <figcaption>Uptime Kuma — monitored services at ~100% (one row generalized).</figcaption>
+        </figure>
+        <figure>
+          <img src="/images/grafana-ups.webp" width="1800" height="958" loading="lazy" decoding="async"
+               alt="Grafana UPS dashboard showing electricity consumption and cost per day, week, month and year for the home server" />
+          <figcaption>Grafana UPS dashboard — what the home server costs to run, per day to per year.</figcaption>
+        </figure>
+      </div>
       <p class="status-fine" style="margin-top:1.2rem">
         Status figures are a snapshot from my monitoring dashboard; a live aggregated status
         panel is planned. No internal hostnames, addresses, or credentials are published here — by design.

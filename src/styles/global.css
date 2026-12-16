@@ -147,6 +147,17 @@ section.alt { background: var(--bg-soft); border-top: 1px solid var(--panel-bord
 .lab-list li { background: var(--panel); border: 1px solid var(--panel-border); border-radius: var(--radius); padding: 1.3rem; }
 .lab-list h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
 .lab-list p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+/* Screenshot figures */
+.shot-grid { display: grid; gap: 1.1rem; grid-template-columns: 1fr; margin-top: 2rem; }
+.shot-grid figure { margin: 0; background: var(--panel); border: 1px solid var(--panel-border); border-radius: var(--radius); padding: 0.85rem; }
+.shot-grid figure.wide { grid-column: 1 / -1; }
+.shot-grid img { width: 100%; height: auto; display: block; border-radius: 8px; }
+.shot-grid figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.7rem; font-family: var(--mono); }
+@media (min-width: 820px) {
+  .shot-grid { grid-template-columns: 1fr 1fr; }
+  .shot-grid figure.wide { grid-column: 1 / -1; }
+}
+
 .status-ok { color: var(--accent); font-weight: 700; }
 .status-fine { color: var(--muted); font-size: 0.85rem; }
 
